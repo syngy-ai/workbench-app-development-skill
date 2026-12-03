@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-SOURCE_SKILL_DIR = PROJECT_DIR / "skills" / "workbench-app-development"
+SOURCE_SKILL_DIR = PROJECT_DIR / "skills" / "octopus-workbench-app-development"
 VALIDATOR = PROJECT_DIR / "scripts" / "validate_skill.py"
 
 
@@ -15,7 +15,7 @@ class ValidateSkillTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
-        self.skill_dir = Path(self.temp_dir.name) / "workbench-app-development"
+        self.skill_dir = Path(self.temp_dir.name) / "octopus-workbench-app-development"
         shutil.copytree(SOURCE_SKILL_DIR, self.skill_dir)
 
     def run_validator(self):

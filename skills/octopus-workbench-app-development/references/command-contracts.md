@@ -84,7 +84,15 @@ This local server and JCode flow are the pre-publish validation path. They do no
 
 ## Verify and deploy
 
-Deployment requires completed local validation and the developer's explicit publishing approval, unless the developer explicitly waived interactive local acceptance. Before naming verification commands, inspect `package.json` and package-manager metadata. Run only declared, relevant test/type-check/build scripts; never assume `npm test` or `npm run typecheck`. Then require:
+Deployment requires completed local validation and the developer's explicit publishing approval, unless the developer explicitly waived interactive local acceptance. Existing approval remains applicable to fixes within its scope; do not restart the approval gate solely for a retry. Before naming verification commands, inspect `package.json`, package-manager metadata, and build configuration. Run only declared, relevant test/type-check/build scripts; never assume `npm test` or `npm run typecheck`.
+
+Vite loads configuration during production builds too. If the installed config unconditionally initializes Workbench devtools with `WORKBENCH_REQUIRED_TEAM_ID`, pass the verified team to the build as well as dev. For a declared npm `build` script:
+
+```bash
+WORKBENCH_REQUIRED_TEAM_ID=<verified-teamId> npm run build
+```
+
+Use the actual config's requirements; do not disable its validation to make a build pass. Then require:
 
 ```bash
 test -f dist/index.html
@@ -100,13 +108,23 @@ octopus-cli coding projects publish <projectId> --path dist --json
 octopus-cli coding projects watch <taskId> --json
 ```
 
-Create at most one first project. Create output must contain `id`; if uncertain, resolve with `coding projects list/show` before retry, never a hidden local project-ID mapping. Publish output must contain non-empty `deployment.taskId`; `deployment.id` may only be checked for consistency, never substituted. Missing `taskId` is a contract failure: do not start `watch`; run `octopus-cli coding projects publish --help`, recheck context, then rerun:
+Create at most one first project. Create output must contain `id`; if uncertain, resolve with `coding projects list/show` before retry, never a hidden local project-ID mapping. Publish output must contain non-empty `deployment.taskId`; `deployment.id` may only be checked for consistency, never substituted.
+
+### Uncertain publish outcome
+
+A missing `deployment.taskId`, timeout, or incomplete response does not prove the publish was rejected. Do not start `watch` with a substitute ID or automatically republish. Preserve non-secret response/request identifiers, inspect current help, and verify CLI context before read-only project/task discovery:
 
 ```bash
-octopus-cli coding projects publish <projectId> --path dist --json
+octopus-cli coding projects publish --help
+octopus-cli auth whoami --json
+octopus-cli coding projects show <projectId> --json
 ```
 
-`watch` is one GET: poll every five seconds for at most ten minutes (or a supplied shorter deadline), reporting progress at least once a minute. `queued`/`processing` continue; `failed` stops immediately with `errorMessage` and a directly copyable action; `active` plus `workbenchUrl` succeeds. Successful handoff reports exactly `projectId`, `taskId`, `status=active`, `workbenchUrl`, verified `profile`, `host`, `team`; never substitute Arcubase `appId` or deployment/version/environment fields. For unsupported flags, run that exact command’s current `--help`, never a legacy or guessed alias.
+Use additional read-only task/deployment lookup only if the installed CLI exposes it. Project `active` status, an existing URL, or an older published timestamp alone does not identify this publish attempt. Resume watching only when authoritative evidence supplies the actual `taskId` for this attempt; never relabel a deployment ID as a task ID.
+
+Retry the same publish only when authoritative evidence establishes that it was not accepted, or the current documented contract guarantees an idempotent retry using the same verified request key. Do not invent an idempotency flag or assume one exists. If available lookups cannot resolve the attempt, stop publishing, report its outcome as unknown, and give the supported read-only lookup or the specific missing receipt/identifier needed for reconciliation. Existing publishing approval does not make an uncertain retry safe. A confirmed failed task follows the terminal-failure rule below; it is not an automatic retry instruction.
+
+`watch` is one GET: poll every five seconds for at most ten minutes (or a supplied shorter deadline), reporting progress at least once a minute. `queued`/`processing` continue; `failed` stops immediately with `errorMessage` and a directly copyable action. `active` plus `workbenchUrl` proves deployment success, not authenticated application behavior: perform [hosted validation](local-validation.md#hosted-validation). Report `projectId`, `taskId`, `status=active`, `workbenchUrl`, verified CLI `profile`, `host`, `team`, and separately state application checks and unresolved issues. Never substitute Arcubase `appId` or deployment/version/environment fields. For unsupported flags, run that exact command’s current `--help`, never a legacy or guessed alias.
 
 Direct HTTP, `kubectl`, GitHub Actions, copied scaffold, alternate publish, and remote archive/delete are outside this skill.
 

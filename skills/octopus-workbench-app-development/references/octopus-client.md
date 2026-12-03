@@ -24,6 +24,8 @@ npm create @syngy/workbench-app-react@latest <target> -- --features=octopus
 
 The official scaffold installs `@syngy/octopus-client`, adds `createOctopusClient()` to `src/lib/syngy.ts`, and preserves `@syngy/workbench-auth`. The generated access path is `createSyngyClients().octopus.api`; use it instead of adding a second token store, raw Host client, or standalone login.
 
+Keep URL resolution inside the official SDK/runtime; do not hardcode an API origin or reject its computed origin merely because it differs from the CLI host. A version-proven SSE limitation may use only the narrow official adapter described in [streaming contracts](conversation-streaming.md), exposed through the existing facade with the same authentication and SDK URL resolver. This is not permission for a general raw HTTP client.
+
 For an existing app, inspect `package.json`, its lockfile, and `src/lib/syngy.ts`. If the client is absent, add `@syngy/octopus-client` with the existing package manager at the version supported by current scaffold evidence, then add the same facade entry without replacing custom code.
 
 ## Choose methods from current types

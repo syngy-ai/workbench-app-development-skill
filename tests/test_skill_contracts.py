@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-SKILL_DIR = PROJECT_DIR / "skills" / "workbench-app-development"
+SKILL_DIR = PROJECT_DIR / "skills" / "octopus-workbench-app-development"
 SKILL_FILE = SKILL_DIR / "SKILL.md"
 GOTCHAS_FILE = SKILL_DIR / "references" / "arcubase-runtime-gotchas.md"
 LOCAL_VALIDATION_FILE = SKILL_DIR / "references" / "local-validation.md"

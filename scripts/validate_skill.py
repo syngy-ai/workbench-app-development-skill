@@ -11,6 +11,8 @@ REQUIRED_REFERENCES = (
     "references/command-contracts.md",
     "references/local-validation.md",
     "references/octopus-client.md",
+    "references/digital-employees.md",
+    "references/conversation-streaming.md",
 )
 OPENAI_INTERFACE_KEYS = (
     "display_name",

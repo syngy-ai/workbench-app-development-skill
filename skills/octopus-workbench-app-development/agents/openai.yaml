@@ -1,0 +1,4 @@
+interface:
+  display_name: "Octopus Workbench App Development"
+  short_description: "Develop, validate, and deploy Octopus Workbench applications"
+  default_prompt: "Use $octopus-workbench-app-development to create, validate locally, and deploy an authenticated Octopus Workbench application."

@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-SKILL_NAME = "workbench-app-development"
+SKILL_NAME = "octopus-workbench-app-development"
 CLIENT_PATHS = {
     "codex": Path(".codex") / "skills" / SKILL_NAME,
     "claude": Path(".claude") / "skills" / SKILL_NAME,
@@ -115,6 +115,8 @@ class InstallLocalTests(unittest.TestCase):
             "SKILL.md",
             "references/acceptance-scenarios.md",
             "references/command-contracts.md",
+            "references/digital-employees.md",
+            "references/conversation-streaming.md",
             "agents/openai.yaml",
         )
         for relative_path in expected_files:

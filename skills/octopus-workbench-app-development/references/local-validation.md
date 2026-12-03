@@ -59,3 +59,11 @@ After agent-side validation, report:
 Keep the dev server available while the environment supports it; otherwise give the exact restart command. Stop before the production build and remote project creation until the developer tests the app and explicitly approves publishing. If they reject it, iterate locally and present the same evidence again.
 
 An original request that includes build, deploy, or publish authorizes the eventual goal but does not waive this checkpoint. Continue unattended only when the developer explicitly waives interactive local acceptance. Record that waiver and still complete agent-side local validation before building.
+
+## Hosted validation
+
+After deployment becomes active, open the returned URL through the official hosted login/handoff. Verify authenticated viewer/team, selected business resources, and the implemented primary flow. Local JCode success does not prove hosted login works. Use existing authorized test operations; if a necessary write lacks authorization, finish read-only checks and state what remains unverified. Do not call a read-only employee load proof of a working streaming conversation.
+
+If the page fails, first locate the error's source: an application guard, SDK initialization, or an actual network response. Check the installed SDK's address derivation and non-secret runtime metadata, then request status and resource identity. Record CLI deployment context separately from browser runtime context. Different hostnames alone do not establish a wrong environment; do not prescribe platform reconfiguration or force the SDK to the CLI host without evidence. Never print tokens, cookies, or stream tickets in diagnostics.
+
+Remove an unsupported app-owned hostname restriction when it caused the failure, while preserving intended team, resource, and permission checks. Reuse the existing project and publishing approval for in-scope fixes, rerun affected checks, and verify the hosted result. If still blocked, report deployment status separately from the proven application failure and give an evidence-backed next action.

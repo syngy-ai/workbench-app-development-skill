@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SOURCE_DIR="${PROJECT_DIR}/skills/workbench-app-development"
+SOURCE_DIR="${PROJECT_DIR}/skills/octopus-workbench-app-development"
 
 usage() {
   echo "Usage: $0 codex|claude|workbuddy|all"
@@ -47,10 +47,10 @@ install_client() {
       ;;
   esac
 
-  target_dir="${target_root}/workbench-app-development"
+  target_dir="${target_root}/octopus-workbench-app-development"
   mkdir -p "${target_root}"
   cp -R "${SOURCE_DIR}/." "${target_dir}/"
-  echo "Installed workbench-app-development for ${client} at ${target_dir}"
+  echo "Installed octopus-workbench-app-development for ${client} at ${target_dir}"
 }
 
 if [[ "${target}" == "all" ]]; then

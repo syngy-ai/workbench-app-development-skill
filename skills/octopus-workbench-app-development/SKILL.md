@@ -1,9 +1,9 @@
 ---
-name: workbench-app-development
-description: Use when creating, extending, publishing, or redeploying Syngy Workbench apps, especially with octopus-cli, Taskboard, Arcubase, or Workbench authentication.
+name: octopus-workbench-app-development
+description: Use when creating, extending, publishing, or redeploying Octopus Workbench apps, especially with octopus-cli, Taskboard, Arcubase, or Workbench authentication.
 ---
 
-# Workbench App Development
+# Octopus Workbench App Development
 
 ## Core contract
 
@@ -20,6 +20,9 @@ Inspect repository instructions and target first. Never scaffold a non-empty app
 
 Local TypeScript objects and static fixtures do not imply Arcubase.
 When `octopus` is selected, read the [Octopus client contract](references/octopus-client.md) before installing or calling Host APIs. Displaying only the authenticated viewer does not require it.
+When the app needs a digital employee, read [employee selection and private creation](references/digital-employees.md). For streaming conversations, also read [streaming contracts](references/conversation-streaming.md).
+
+Business API addresses and authentication come from the official SDK runtime. CLI identity checks govern CLI operations; do not turn the CLI host or a sample domain into a frontend URL override or equality guard. Enforce the application's intended team/resource permissions using runtime identity and backend evidence. Explicit user-required environment restrictions need an authoritative environment contract, not inferred hostname equivalence.
 
 ## Arcubase decision
 
@@ -43,7 +46,7 @@ Read [command contracts](references/command-contracts.md) before scaffolding, Ar
 5. Report the local URL, verified context, selected feature/App IDs, evidence, and unresolved issues. Stop until the developer explicitly approves publishing. An earlier request to deploy does not waive this checkpoint; skip it only when the developer explicitly waives interactive local acceptance.
 6. After approval, run only declared relevant tests and the production build; require `dist/index.html`.
 7. Create at most one first remote Workbench project, and only after the accepted build. If its response is uncertain, use `coding projects list/show` to resolve it before any retry. Never introduce or write a hidden local project-ID mapping file. Later deployments use an explicit project ID or an unambiguous exact list result.
-8. Publish the built directory and boundedly watch its task: `queued`/`processing` continue; `failed` stops immediately with `errorMessage` and action; `active` plus `workbenchUrl` succeeds. Successful handoff reports exactly `projectId`, `taskId`, `status=active`, `workbenchUrl`, verified `profile`, `host`, `team`; never substitute Arcubase `appId` or deployment/version/environment fields.
+8. Publish the built directory; if the response is uncertain or lacks `taskId`, [reconcile before any retry](references/command-contracts.md#uncertain-publish-outcome). Boundedly watch the confirmed task: `queued`/`processing` continue; `failed` stops immediately with `errorMessage` and action; `active` plus `workbenchUrl` proves deployment success. Then perform the [hosted validation](references/local-validation.md#hosted-validation) before claiming the app works. Report deployment fields `projectId`, `taskId`, `status=active`, `workbenchUrl`, verified CLI `profile`, `host`, `team`, plus application verification results and limitations; never substitute Arcubase `appId` or deployment/version/environment fields.
 
 Direct HTTP, `kubectl`, GitHub Actions, copied scaffold, alternate publish, and remote archive/delete are outside this skill.
 
